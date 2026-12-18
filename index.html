@@ -1,1 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b30">
+  <title>Bunes festes da Nadé!</title>
 
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(ellipse at 50% 35%, #315744 0%, #1d4235 48%, #102c25 100%);
+      color: #f5ead5;
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding: 54px 30px 42px;
+      border: 1px solid rgba(226, 199, 143, 0.55);
+      outline: 1px solid rgba(226, 199, 143, 0.18);
+      outline-offset: 7px;
+      background: rgba(13, 39, 31, 0.35);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
+    }
+
+    .ornament {
+      color: #d7b978;
+      font-size: 23px;
+      letter-spacing: 12px;
+      margin-bottom: 27px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #f4e8d0;
+      font-size: clamp(35px, 9vw, 48px);
+      font-weight: normal;
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      max-width: 310px;
+      margin: 20px auto 34px;
+      color: #e0d1b3;
+      font-size: 17px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 55px;
+      height: 1px;
+      margin: 0 auto 34px;
+      background: #c9a968;
+    }
+
+    .play-button {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #dfc58e;
+      border-radius: 50%;
+      background: #e9dcc0;
+      color: #193b30;
+      font-size: 29px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .play-button:hover {
+      transform: scale(1.06);
+      background: #f5ead5;
+    }
+
+    .play-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 5px;
+    }
+
+    .play-label {
+      margin-top: 15px;
+      color: #e5d4b2;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .progress-area {
+      margin: 30px auto 0;
+      max-width: 290px;
+      font-family: Arial, sans-serif;
+    }
+
+    .progress {
+      width: 100%;
+      height: 3px;
+      appearance: none;
+      border-radius: 5px;
+      background: rgba(238, 222, 190, 0.3);
+      cursor: pointer;
+    }
+
+    .progress::-webkit-slider-thumb {
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e7cc91;
+    }
+
+    .progress::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 50%;
+      background: #e7cc91;
+    }
+
+    .times {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 9px;
+      color: #d5c6a9;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .footer {
+      margin-top: 46px;
+      color: #e5c98e;
+      font-size: 23px;
+      font-style: italic;
+    }
+
+    .small-stars {
+      margin-top: 17px;
+      color: #c9a968;
+      font-size: 13px;
+      letter-spacing: 9px;
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        padding: 44px 20px 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+
+    <div class="ornament">✳ ❄ ✳</div>
+
+    <h1>Bunes festes<br>da Nadé!</h1>
+
+    <p class="subtitle">
+      Por acompagné n momënt de chëstes festes.
+    </p>
+
+    <div class="divider"></div>
+
+    <button class="play-button" id="playButton"
+      aria-label="Riproduci la canzone">
+      <span id="playIcon">▶</span>
+    </button>
+
+    <div class="play-label" id="playLabel">PLAY</div>
+
+    <div class="progress-area">
+      <input
+        class="progress"
+        id="progress"
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        step="0.1"
+        aria-label="Avanzamento della canzone">
+
+      <div class="times">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+
+    <div class="footer">Cun amur ♥</div>
+
+    <div class="small-stars">✧ ✦ ✧</div>
+
+    <audio id="song" preload="metadata">
+      <source src="canzone-natal.m4a" type="audio/mp4">
+      Il tuo browser non supporta la riproduzione audio.
+    </audio>
+
+  </main>
+
+  <script>
+    const song = document.getElementById("song");
+    const playButton = document.getElementById("playButton");
+    const playIcon = document.getElementById("playIcon");
+    const playLabel = document.getElementById("playLabel");
+    const progress = document.getElementById("progress");
+    const currentTime = document.getElementById("currentTime");
+    const duration = document.getElementById("duration");
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return "0:00";
+      const minutes = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return minutes + ":" + String(secs).padStart(2, "0");
+    }
+
+    playButton.addEventListener("click", async () => {
+      if (song.paused) {
+        try {
+          await song.play();
+        } catch (error) {
+          playLabel.textContent = "RIPROVA";
+        }
+      } else {
+        song.pause();
+      }
+    });
+
+    song.addEventListener("play", () => {
+      playIcon.textContent = "Ⅱ";
+      playLabel.textContent = "PAUSE";
+      playButton.setAttribute("aria-label", "Metti in pausa");
+    });
+
+    song.addEventListener("pause", () => {
+      playIcon.textContent = "▶";
+      playLabel.textContent = "PLAY";
+      playButton.setAttribute("aria-label", "Riproduci la canzone");
+    });
+
+    song.addEventListener("loadedmetadata", () => {
+      duration.textContent = formatTime(song.duration);
+    });
+
+    song.addEventListener("timeupdate", () => {
+      currentTime.textContent = formatTime(song.currentTime);
+
+      if (Number.isFinite(song.duration) && song.duration > 0) {
+        progress.value = (song.currentTime / song.duration) * 100;
+      }
+    });
+
+    progress.addEventListener("input", () => {
+      if (Number.isFinite(song.duration)) {
+        song.currentTime = (progress.value / 100) * song.duration;
+      }
+    });
+
+    song.addEventListener("ended", () => {
+      progress.value = 0;
+      currentTime.textContent = "0:00";
+    });
+
+    song.addEventListener("error", () => {
+      playLabel.textContent = "AUDIO NON DISPONIBILE";
+    });
+  </script>
+</body>
+</html>
