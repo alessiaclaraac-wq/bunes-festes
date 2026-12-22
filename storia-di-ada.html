@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="lld">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c32">
+  <title>La storia di Ada</title>
+
+  <style>
+    :root {
+      --green: #183c32;
+      --green-light: #315548;
+      --cream: #f8f4e9;
+      --gold: #c5a66b;
+      --text: #263d33;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .story {
+      width: 100%;
+      max-width: 620px;
+      min-height: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 30px 22px;
+    }
+
+    .top-decoration {
+      color: var(--gold);
+      font-size: 25px;
+      letter-spacing: 8px;
+      margin-bottom: 22px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: appear 0.65s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      color: #9c8050;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: var(--green);
+      font-size: clamp(36px, 8vw, 54px);
+      font-weight: normal;
+      line-height: 1.15;
+      margin: 0 0 22px;
+    }
+
+    h2 {
+      color: var(--green);
+      font-size: clamp(27px, 6vw, 38px);
+      font-weight: normal;
+      line-height: 1.25;
+      margin: 0 0 22px;
+    }
+
+    p {
+      font-size: clamp(18px, 4vw, 21px);
+      line-height: 1.75;
+      margin: 0 auto;
+      max-width: 490px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 330px;
+      margin: 25px auto;
+      border: 5px solid white;
+      outline: 1px solid #e4d7bd;
+      box-shadow: 0 8px 24px rgba(35, 55, 43, 0.10);
+      background: #eee8da;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      padding: 20px;
+      color: #8c806c;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .photo-frame img:not([src]),
+    .photo-frame img[src=""] {
+      display: none;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 30px;
+      margin: 24px 0;
+    }
+
+    .signature {
+      color: var(--green);
+      font-size: 22px;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .heart {
+      color: #a76e5c;
+      font-size: 28px;
+      margin-top: 20px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 13px 27px;
+      background: var(--green);
+      color: var(--cream);
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--gold);
+    }
+
+    button:disabled {
+      opacity: 0.3;
+      cursor: default;
+      transform: none;
+    }
+
+    .progress {
+      margin-top: 24px;
+      color: #998b73;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .final-title {
+      font-size: clamp(34px, 8vw, 48px);
+    }
+
+    @media (max-width: 480px) {
+      .story {
+        min-height: 590px;
+        padding: 20px 10px;
+      }
+
+      .photo-frame {
+        height: 280px;
+      }
+
+      .controls {
+        gap: 8px;
+      }
+
+      button {
+        padding: 12px 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="story">
+    <div class="top-decoration">✧ ❄ ✧</div>
+
+    <!-- SCHERMATA 1 -->
+    <section class="slide active">
+      <div class="eyebrow">Una piccola sorpresa di Natale</div>
+      <h1>Oila!</h1>
+      <p>
+        I ne se conesciun nia ciamó, mo en chësc ann
+        m'ái ponsé da se fá na picia sorpresa propi
+        tratan les festes...
+      </p>
+      <div class="ornament">✧</div>
+    </section>
+
+    <!-- SCHERMATA 2 -->
+    <section class="slide">
+      <div class="eyebrow">Ecco chi sono</div>
+      <h2>I á inom Ada</h2>
+
+      <div class="photo-frame">
+        <img src="ada-1.jpg" alt="Ada">
+        <div class="photo-placeholder">
+          Qui ci sarà una fotografia di Ada
+        </div>
+      </div>
+
+      <p>
+        I sun rovada adalerch ai 18 de dezëmber,
+        dales 4:52 da doman. Püc dis dan Nadé:
+        na manira veramënter particolara por
+        festejé mia nasciüda, no?
+      </p>
+    </section>
+
+    <!-- SCHERMATA 3 -->
+    <section class="slide">
+      <div class="eyebrow">Le mie prime scoperte</div>
+      <h2>Le monn é n post da descurí</h2>
+
+      <div class="photo-frame">
+        <img src="ada-2.jpg" alt="Ada">
+        <div class="photo-placeholder">
+          Qui ci sarà un'altra fotografia di Ada
+        </div>
+      </div>
+
+      <p>
+        I sun tl descurí le monn n pü' al iade y
+        i á bele capí öna na cossa: al é tröc brac
+        arjigná da me tigní toch y tröpes porsones
+        che ne vëiga nia l'ora da me conësce.
+      </p>
+    </section>
+
+    <!-- SCHERMATA 4 -->
+    <section class="slide">
+      <div class="eyebrow">Un invito speciale</div>
+
+      <div class="photo-frame">
+        <img src="ada-3.jpg" alt="Ada con mamma e papà">
+        <div class="photo-placeholder">
+          Qui ci sarà una fotografia di Ada con mamma e papà
+        </div>
+      </div>
+
+      <p>
+        Por le momënt me stái saurí te brac dla mama
+        y dl tati... mo ai m'á dit che i á na familia
+        bindebó grana! I ne vëighi nia l'ora da
+        conësce düc os: i ves aspeti düc canc.
+      </p>
+
+      <div class="heart">♥</div>
+    </section>
+
+    <!-- SCHERMATA 5 -->
+    <section class="slide">
+      <div class="eyebrow">E per concludere...</div>
+      <h1>Y da nosta pert...</h1>
+      <div class="ornament">✧ ❄ ✧</div>
+    </section>
+
+    <!-- SCHERMATA 6 -->
+    <section class="slide">
+      <div class="eyebrow">I nostri auguri</div>
+      <h1 class="final-title">Bun Nadé!</h1>
+
+      <p>
+        I ves augurun da passé festes sarënes,
+        plënes de bi momënc, riüdes y afet.
+      </p>
+
+      <div class="ornament">✧ ❄ ✧</div>
+
+      <h2>Bunes festes!</h2>
+
+      <div class="signature">
+        Da Gigliola, Paolo,<br>
+        Marco y Alessia
+      </div>
+
+      <div class="heart">♥</div>
+    </section>
+
+    <div class="controls">
+      <button class="secondary" id="backButton" onclick="changeSlide(-1)">
+        Indaü
+      </button>
+      <button id="nextButton" onclick="changeSlide(1)">
+        Davant
+      </button>
+    </div>
+
+    <div class="progress" id="progress">1 / 6</div>
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const backButton = document.getElementById("backButton");
+    const nextButton = document.getElementById("nextButton");
+    const progress = document.getElementById("progress");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = index;
+      slides[currentSlide].classList.add("active");
+
+      backButton.disabled = currentSlide === 0;
+
+      if (currentSlide === slides.length - 1) {
+        nextButton.textContent = "Torna all'inizio";
+      } else {
+        nextButton.textContent = "Davant";
+      }
+
+      progress.textContent = (currentSlide + 1) + " / " + slides.length;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function changeSlide(direction) {
+      if (direction === 1 && currentSlide === slides.length - 1) {
+        showSlide(0);
+        return;
+      }
+
+      const next = currentSlide + direction;
+
+      if (next >= 0 && next < slides.length) {
+        showSlide(next);
+      }
+    }
+
+    showSlide(0);
+  </script>
+</body>
+</html>
