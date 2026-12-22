@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quanto ne sai del Natale?</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #173b32;
+      color: #f5efdf;
+      font-family: Georgia, serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      padding: 42px 32px;
+      text-align: center;
+      background: #f5efdf;
+      color: #203d32;
+      border: 1px solid #c9a968;
+      border-radius: 5px;
+      box-shadow: 0 15px 50px #081c1680;
+    }
+
+    .ornament {
+      color: #b39453;
+      font-size: 23px;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 7vw, 48px);
+      line-height: 1.12;
+      font-weight: normal;
+    }
+
+    .subtitle {
+      margin: 17px auto 28px;
+      max-width: 440px;
+      color: #65756a;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      color: #6d786c;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #dfd9c9;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #b39453;
+      transition: width .3s;
+    }
+
+    .question {
+      font-size: 23px;
+      line-height: 1.4;
+      margin: 0 auto 24px;
+    }
+
+    .options {
+      display: grid;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid #d5cfbf;
+      border-radius: 4px;
+      background: #faf7ef;
+      color: #294438;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .option:hover {
+      border-color: #b39453;
+      background: #f0eadb;
+    }
+
+    .option input {
+      accent-color: #315b48;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option.correct {
+      border-color: #64866b;
+      background: #e6eee3;
+    }
+
+    .option.wrong {
+      border-color: #bd8277;
+      background: #f4e7e2;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 22px;
+      padding: 17px;
+      background: #eae5d7;
+      border-left: 3px solid #b39453;
+      text-align: left;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #315b48;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 13px 28px;
+      border: 0;
+      border-radius: 3px;
+      background: #244b3c;
+      color: #fff8e9;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      letter-spacing: .5px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .button:hover { background: #38644f; }
+
+    .button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .note {
+      margin-top: 17px;
+      color: #7a806f;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    .result {
+      display: none;
+      padding: 10px 0;
+    }
+
+    .score {
+      margin: 24px 0 10px;
+      color: #a18445;
+      font-size: 58px;
+    }
+
+    .result-message {
+      color: #53685b;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 32px;
+      color: #a28b59;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 32px 20px; }
+      .question { font-size: 20px; }
+      .option { font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="ornament">✧ ❄ ✧</div>
+
+    <h1>Quanto ne sai<br>del Natale?</h1>
+
+    <p class="subtitle">
+      Tradizioni, curiosità e qualche domanda a trabocchetto.
+      Mettiti alla prova!
+    </p>
+
+    <section id="quiz">
+      <div class="progress-info">
+        <span id="question-number">Domanda 1 di 10</span>
+        <span id="question-type"></span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback">
+        <strong id="feedback-title"></strong>
+        <span id="feedback-text"></span>
+      </div>
+
+      <button class="button" id="action" disabled>
+        Conferma risposta
+      </button>
+
+      <p class="note" id="note"></p>
+    </section>
+
+    <section class="result" id="result">
+      <div class="ornament">✧ ❄ ✧</div>
+      <h2>Hai completato il quiz!</h2>
+      <div class="score" id="score"></div>
+      <p class="result-message" id="result-message"></p>
+      <button class="button" onclick="restartQuiz()">Riprova</button>
+    </section>
+
+    <div class="footer">BUNES FESTES ♥</div>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "In quale giorno si festeggia tradizionalmente l'arrivo della Befana in Italia?",
+        type: "single",
+        options: [
+          "Il 24 dicembre",
+          "Il 26 dicembre",
+          "Il 6 gennaio",
+          "Il 2 febbraio"
+        ],
+        correct: [2],
+        explanation: "Il 6 gennaio è l'Epifania, giorno in cui arriva tradizionalmente la Befana."
+      },
+      {
+        question: "In quale Paese è diventata popolare la tradizione di mangiare pollo fritto KFC a Natale?",
+        type: "single",
+        options: [
+          "Giappone",
+          "Canada",
+          "Svezia",
+          "Brasile"
+        ],
+        correct: [0],
+        explanation: "In Giappone una campagna pubblicitaria di KFC del 1974 ha contribuito a rendere il pollo fritto una tradizione natalizia molto popolare."
+      },
+      {
+        question: "In Spagna, che cosa si mangia tradizionalmente allo scoccare della mezzanotte di Capodanno?",
+        type: "single",
+        options: [
+          "Dodici mandorle",
+          "Dodici chicchi d'uva",
+          "Dodici olive",
+          "Dodici datteri"
+        ],
+        correct: [1],
+        explanation: "Si mangia un chicco d'uva per ciascuno dei dodici rintocchi della mezzanotte, come augurio di fortuna per i dodici mesi dell'anno."
+      },
+      {
+        question: "Come si chiamano i tredici personaggi del folklore islandese che fanno visita ai bambini prima di Natale?",
+        type: "single",
+        options: [
+          "Troll di Natale",
+          "Elfi delle nevi",
+          "Yule Lads",
+          "Nisse"
+        ],
+        correct: [2],
+        explanation: "Gli Yule Lads sono tredici personaggi del folklore islandese. Arrivano uno per notte nei giorni prima di Natale e possono lasciare piccoli doni nelle scarpe dei bambini."
+      },
+      {
+        question: "In quale Paese si svolgono le Las Posadas, celebrazioni che rievocano la ricerca di un alloggio da parte di Maria e Giuseppe?",
+        type: "single",
+        options: [
+          "Messico",
+          "Grecia",
+          "Irlanda",
+          "Austria"
+        ],
+        correct: [0],
+        explanation: "In Messico le Las Posadas si celebrano dal 16 al 24 dicembre, con processioni, canti e feste."
+      },
+      {
+        question: "Quali di questi dolci sono tradizionalmente associati al Natale nei rispettivi Paesi? Seleziona tutte le risposte corrette.",
+        type: "multiple",
+        options: [
+          "Panettone – Italia",
+          "Stollen – Germania",
+          "Turrón – Spagna",
+          "Mochi – Italia"
+        ],
+        correct: [0, 1, 2],
+        explanation: "Panettone, Stollen e turrón sono dolci tradizionali delle feste rispettivamente in Italia, Germania e Spagna. Il mochi è un dolce giapponese, non una specialità natalizia italiana."
+      },
+      {
+        question: "Come si chiamano i tradizionali tubi di carta britannici che, tirati alle due estremità, scoppiettano e contengono una piccola sorpresa?",
+        type: "single",
+        options: [
+          "Christmas crackers",
+          "Snow poppers",
+          "Jingle tubes",
+          "Winter snaps"
+        ],
+        correct: [0],
+        explanation: "I Christmas crackers fanno un piccolo scoppio quando vengono tirati. Al loro interno si trovano spesso una corona di carta, una battuta e un piccolo regalo."
+      },
+      {
+        question: "In Australia il Natale cade durante l'estate.",
+        type: "single",
+        options: [
+          "Vero",
+          "Falso"
+        ],
+        correct: [0],
+        explanation: "In Australia dicembre coincide con l'estate, perché il Paese si trova nell'emisfero australe. Questo vale per la maggior parte del territorio."
+      },
+      {
+        question: "La tradizione dell'albero di Natale decorato è nata originariamente in Italia.",
+        type: "single",
+        options: [
+          "Vero",
+          "Falso"
+        ],
+        correct: [1],
+        explanation: "Falso! La tradizione moderna dell'albero di Natale decorato ha radici nella cultura tedesca e si è diffusa in Europa e nel mondo."
+      },
+      {
+        question: "In Catalogna esiste una tradizione natalizia che ha come protagonista un tronchetto di legno. Che cosa fanno i bambini?",
+        type: "single",
+        options: [
+          "Lo decorano e lo mettono in cima all'albero",
+          "Lo fanno galleggiare in un fiume",
+          "Lo colpiscono con bastoncini per far comparire dolci e regali",
+          "Lo bruciano prima della cena"
+        ],
+        correct: [2],
+        explanation: "È il Tió de Nadal! I bambini lo nutrono e lo tengono al caldo sotto una coperta. Poi lo colpiscono simbolicamente con dei bastoncini, cantando, e sotto la coperta trovano dolci e piccoli regali."
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const actionEl = document.getElementById("action");
+    const feedbackEl = document.getElementById("feedback");
+
+    function showQuestion() {
+      answered = false;
+      const q = questions[current];
+
+      document.getElementById("question-number").textContent =
+        `Domanda ${current + 1} di ${questions.length}`;
+
+      document.getElementById("question-type").textContent =
+        q.type === "multiple" ? "Risposta multipla" : "Una risposta";
+
+      document.getElementById("progress").style.width =
+        `${(current / questions.length) * 100}%`;
+
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+      feedbackEl.style.display = "none";
+      document.getElementById("note").textContent =
+        q.type === "multiple"
+          ? "Puoi selezionare più risposte."
+          : "Seleziona una risposta.";
+
+      q.options.forEach((option, index) => {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const input = document.createElement("input");
+        input.type = q.type === "multiple" ? "checkbox" : "radio";
+        input.name = "answer";
+        input.value = index;
+        input.addEventListener("change", updateButton);
+
+        const span = document.createElement("span");
+        span.textContent = option;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        optionsEl.appendChild(label);
+      });
+
+      actionEl.disabled = true;
+      actionEl.textContent = "Conferma risposta";
+    }
+
+    function getSelected() {
+      return Array.from(
+        optionsEl.querySelectorAll("input:checked")
+      ).map(input => Number(input.value));
+    }
+
+    function updateButton() {
+      actionEl.disabled = getSelected().length === 0;
+    }
+
+    function submitAnswer() {
+      const q = questions[current];
+
+      if (!answered) {
+        const selected = getSelected();
+        if (selected.length === 0) return;
+
+        const isCorrect =
+          selected.length === q.correct.length &&
+          selected.every(value => q.correct.includes(value));
+
+        if (isCorrect) score++;
+
+        Array.from(optionsEl.children).forEach((label, index) => {
+          const input = label.querySelector("input");
+          input.disabled = true;
+
+          if (q.correct.includes(index)) {
+            label.classList.add("correct");
+          } else if (selected.includes(index)) {
+            label.classList.add("wrong");
+          }
+        });
+
+        document.getElementById("feedback-title").textContent =
+          isCorrect ? "Esatto!" : "Non proprio!";
+
+        document.getElementById("feedback-text").textContent =
+          q.explanation;
+
+        feedbackEl.style.display = "block";
+        document.getElementById("note").textContent = "";
+
+        answered = true;
+        actionEl.disabled = false;
+        actionEl.textContent =
+          current === questions.length - 1
+            ? "Vedi il risultato"
+            : "Prossima domanda";
+      } else {
+        current++;
+
+        if (current < questions.length) {
+          showQuestion();
+        } else {
+          showResult();
+        }
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("result").style.display = "block";
+
+      document.getElementById("score").textContent =
+        `${score} / ${questions.length}`;
+
+      let message = "";
+
+      if (score === 10) {
+        message = "Incredibile! Sei un vero esperto del Natale. Babbo Natale potrebbe chiederti una mano!";
+      } else if (score >= 7) {
+        message = "Complimenti! Le tradizioni natalizie non hanno quasi più segreti per te.";
+      } else if (score >= 4) {
+        message = "Niente male! Qualche curiosità ti ha colto di sorpresa, ma te la sei cavata.";
+      } else {
+        message = "C'è ancora tanto da scoprire! Ma non preoccuparti: l'importante è godersi le feste.";
+      }
+
+      document.getElementById("result-message").textContent = message;
+      document.getElementById("progress").style.width = "100%";
+    }
+
+    function restartQuiz() {
+      current = 0;
+      score = 0;
+      document.getElementById("result").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      showQuestion();
+    }
+
+    actionEl.addEventListener("click", submitAnswer);
+    showQuestion();
+  </script>
+</body>
+</html>
