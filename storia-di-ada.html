@@ -40,7 +40,6 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      position: relative;
       padding: 30px 22px;
     }
 
@@ -48,7 +47,7 @@
       color: var(--gold);
       font-size: 25px;
       letter-spacing: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 25px;
     }
 
     .slide {
@@ -78,23 +77,23 @@
       font-size: 11px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     h1 {
       color: var(--green);
-      font-size: clamp(36px, 8vw, 54px);
+      font-size: clamp(38px, 8vw, 55px);
       font-weight: normal;
-      line-height: 1.15;
-      margin: 0 0 22px;
+      line-height: 1.2;
+      margin: 0 0 25px;
     }
 
     h2 {
       color: var(--green);
-      font-size: clamp(27px, 6vw, 38px);
+      font-size: clamp(28px, 6vw, 39px);
       font-weight: normal;
-      line-height: 1.25;
-      margin: 0 0 22px;
+      line-height: 1.3;
+      margin: 0 0 24px;
     }
 
     p {
@@ -106,17 +105,13 @@
 
     .photo-frame {
       width: 100%;
-      max-width: 420px;
-      height: 330px;
-      margin: 25px auto;
-      border: 5px solid white;
+      max-width: 390px;
+      height: 390px;
+      margin: 25px auto 30px;
+      padding: 5px;
+      background: white;
       outline: 1px solid #e4d7bd;
       box-shadow: 0 8px 24px rgba(35, 55, 43, 0.10);
-      background: #eee8da;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .photo-frame img {
@@ -126,44 +121,31 @@
       display: block;
     }
 
-    .photo-placeholder {
-      padding: 20px;
-      color: #8c806c;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .photo-frame img:not([src]),
-    .photo-frame img[src=""] {
-      display: none;
-    }
-
     .ornament {
       color: var(--gold);
       font-size: 30px;
-      margin: 24px 0;
+      margin: 28px 0;
+    }
+
+    .heart {
+      color: #a76e5c;
+      font-size: 28px;
+      margin-top: 25px;
     }
 
     .signature {
       color: var(--green);
       font-size: 22px;
       line-height: 1.8;
-      margin-top: 25px;
-    }
-
-    .heart {
-      color: #a76e5c;
-      font-size: 28px;
-      margin-top: 20px;
+      margin-top: 28px;
     }
 
     .controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      margin-top: 32px;
+      gap: 12px;
+      margin-top: 35px;
     }
 
     button {
@@ -196,15 +178,11 @@
     }
 
     .progress {
-      margin-top: 24px;
+      margin-top: 23px;
       color: #998b73;
       font-family: Arial, sans-serif;
       font-size: 11px;
       letter-spacing: 2px;
-    }
-
-    .final-title {
-      font-size: clamp(34px, 8vw, 48px);
     }
 
     @media (max-width: 480px) {
@@ -214,15 +192,11 @@
       }
 
       .photo-frame {
-        height: 280px;
-      }
-
-      .controls {
-        gap: 8px;
+        height: 310px;
       }
 
       button {
-        padding: 12px 19px;
+        padding: 12px 20px;
       }
     }
 
@@ -236,9 +210,10 @@
 
 <body>
   <main class="story">
+
     <div class="top-decoration">✧ ❄ ✧</div>
 
-    <!-- SCHERMATA 1 -->
+    <!-- SCHERMATA 1: PRESENTAZIONE -->
     <section class="slide active">
       <div class="eyebrow">Una piccola sorpresa di Natale</div>
       <h1>Oila!</h1>
@@ -250,16 +225,13 @@
       <div class="ornament">✧</div>
     </section>
 
-    <!-- SCHERMATA 2 -->
+    <!-- SCHERMATA 2: NASCITA -->
     <section class="slide">
       <div class="eyebrow">Ecco chi sono</div>
       <h2>I á inom Ada</h2>
 
       <div class="photo-frame">
-        <img src="ada-1.jpg" alt="Ada">
-        <div class="photo-placeholder">
-          Qui ci sarà una fotografia di Ada
-        </div>
+        <img src="ada.jpg" alt="Ada">
       </div>
 
       <p>
@@ -270,17 +242,10 @@
       </p>
     </section>
 
-    <!-- SCHERMATA 3 -->
+    <!-- SCHERMATA 3: PRIME IMPRESSIONI -->
     <section class="slide">
       <div class="eyebrow">Le mie prime scoperte</div>
       <h2>Le monn é n post da descurí</h2>
-
-      <div class="photo-frame">
-        <img src="ada-2.jpg" alt="Ada">
-        <div class="photo-placeholder">
-          Qui ci sarà un'altra fotografia di Ada
-        </div>
-      </div>
 
       <p>
         I sun tl descurí le monn n pü' al iade y
@@ -288,18 +253,14 @@
         arjigná da me tigní toch y tröpes porsones
         che ne vëiga nia l'ora da me conësce.
       </p>
+
+      <div class="ornament">✧ ❄ ✧</div>
     </section>
 
-    <!-- SCHERMATA 4 -->
+    <!-- SCHERMATA 4: INVITO -->
     <section class="slide">
       <div class="eyebrow">Un invito speciale</div>
-
-      <div class="photo-frame">
-        <img src="ada-3.jpg" alt="Ada con mamma e papà">
-        <div class="photo-placeholder">
-          Qui ci sarà una fotografia di Ada con mamma e papà
-        </div>
-      </div>
+      <h2>Na familia grana!</h2>
 
       <p>
         Por le momënt me stái saurí te brac dla mama
@@ -311,17 +272,17 @@
       <div class="heart">♥</div>
     </section>
 
-    <!-- SCHERMATA 5 -->
+    <!-- SCHERMATA 5: TRANSIZIONE -->
     <section class="slide">
       <div class="eyebrow">E per concludere...</div>
       <h1>Y da nosta pert...</h1>
       <div class="ornament">✧ ❄ ✧</div>
     </section>
 
-    <!-- SCHERMATA 6 -->
+    <!-- SCHERMATA 6: AUGURI FINALI -->
     <section class="slide">
       <div class="eyebrow">I nostri auguri</div>
-      <h1 class="final-title">Bun Nadé!</h1>
+      <h1>Bun Nadé!</h1>
 
       <p>
         I ves augurun da passé festes sarënes,
@@ -340,16 +301,20 @@
       <div class="heart">♥</div>
     </section>
 
+    <!-- PULSANTI -->
     <div class="controls">
-      <button class="secondary" id="backButton" onclick="changeSlide(-1)">
+      <button class="secondary" id="backButton"
+        onclick="changeSlide(-1)">
         Indaü
       </button>
+
       <button id="nextButton" onclick="changeSlide(1)">
         Davant
       </button>
     </div>
 
     <div class="progress" id="progress">1 / 6</div>
+
   </main>
 
   <script>
@@ -367,13 +332,14 @@
 
       backButton.disabled = currentSlide === 0;
 
-      if (currentSlide === slides.length - 1) {
-        nextButton.textContent = "Torna all'inizio";
-      } else {
-        nextButton.textContent = "Davant";
-      }
+      nextButton.textContent =
+        currentSlide === slides.length - 1
+          ? "Torna all'inizio"
+          : "Davant";
 
-      progress.textContent = (currentSlide + 1) + " / " + slides.length;
+      progress.textContent =
+        (currentSlide + 1) + " / " + slides.length;
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -392,5 +358,6 @@
 
     showSlide(0);
   </script>
+
 </body>
 </html>
